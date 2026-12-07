@@ -56,18 +56,7 @@ function User({ user, img, messages, sendMessages, setMessages, users }) {
     setText("");
   };
 
-  // LOCALSTORAGE LOAD
-  useEffect(() => {
-    const saved = localStorage.getItem("messages");
-    if (saved) {
-      setMessages(JSON.parse(saved));
-    }
-  }, []);
-
-  // LOCALSTORAGE SAVE
-  useEffect(() => {
-    localStorage.setItem("messages", JSON.stringify(messages));
-  }, [messages]);
+  // LOCALSTORAGE: xabarlarni yuklash va saqlash App.jsx'da (bir marta) bajariladi
 
   // AUTO RESIZE TEXTAREA
   useEffect(() => {

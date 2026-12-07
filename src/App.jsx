@@ -1,13 +1,27 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import User from './components/User'
+import InstallBanner from './components/InstallBanner'
 import img from "./assets/images/images1.jpg"
 import img2 from "./assets/images/quyoncha.png"
 
-
+// LOCALSTORAGE LOAD: saqlangan xabarlar ilova ochilganda bir marta o'qiladi
+function loadMessages() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("messages"));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
 
 function App() {
-  const [messages, setMessages] = useState([]);
-  
+  const [messages, setMessages] = useState(loadMessages);
+
+  // LOCALSTORAGE SAVE
+  useEffect(() => {
+    localStorage.setItem("messages", JSON.stringify(messages));
+  }, [messages]);
+
   const sendMessages = (user, text) => {
     const newMessage = {
       id : Date.now(),
@@ -28,6 +42,8 @@ function App() {
 
 
   return (
+    <>
+    <InstallBanner />
     <div className='users'>
       <User
         user="Dilnoza"
@@ -46,6 +62,7 @@ function App() {
         users={users}
       />
     </div>
+    </>
   )
 }
 

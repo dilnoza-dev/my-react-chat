@@ -19,8 +19,11 @@ npm run preview   # build'ni lokal tekshirish: PWA faqat build'da ishlaydi
 
 ### Telefonga o'rnatish
 
-- **Android (Chrome):** saytni oching → menyu (⋮) → **Ilovani o'rnatish** / **Install app**.
-- **iPhone (Safari):** saytni oching → **Ulashish** tugmasi → **Bosh ekranga qo'shish** / **Add to Home Screen**.
+Sayt tepasida **"O'rnatish"** paneli chiqadi (`src/components/InstallBanner.jsx`). Ilova o'rnatilgan bo'lsa yoki panel yopilsa (7 kunga), u ko'rinmaydi.
+
+- **Android (Chrome, Edge, Samsung Internet):** "O'rnatish" tugmasi tizimning o'rnatish oynasini ochadi — bitta bosish bilan ikonka ekranga chiqadi.
+- **iPhone (Safari):** Apple saytlarga ilovani o'zi o'rnatishga ruxsat bermaydi, shuning uchun tugma ekranda ko'rsatma ochadi: **Ulashish** → **Bosh ekranga qo'shish** → **Qo'shish**.
+- Boshqa Android brauzerlarda (masalan Firefox) tugma menyu orqali o'rnatish ko'rsatmasini ochadi.
 
 ## Netlify'ga joylash
 
